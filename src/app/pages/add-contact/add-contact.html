@@ -1,0 +1,84 @@
+<div class="form-container">
+
+  <h2>Add Contact</h2>
+
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="saveContact()">
+
+    <!-- Name -->
+
+    <label>Name</label>
+
+    <input
+      type="text"
+      formControlName="name"
+      [class.invalid]="f['name'].invalid && f['name'].touched">
+
+    <small
+      *ngIf="f['name'].invalid && f['name'].touched">
+      Name is required
+    </small>
+
+    <!-- Email -->
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      formControlName="email"
+      [class.invalid]="f['email'].invalid && f['email'].touched">
+
+    <small
+      *ngIf="f['email'].invalid && f['email'].touched">
+      Enter valid email
+    </small>
+
+    <!-- Phone -->
+
+    <label>Phone</label>
+
+    <input
+      type="text"
+      formControlName="phone"
+      [class.invalid]="f['phone'].invalid && f['phone'].touched">
+
+    <small
+      *ngIf="f['phone'].invalid && f['phone'].touched">
+      Enter 10 digit phone number
+    </small>
+
+    <!-- Gender -->
+
+    <label>Gender</label>
+
+    <ng-select
+      [items]="genders"
+      bindLabel="name"
+      bindValue="id"
+      placeholder="Select Gender"
+      formControlName="gender">
+
+    </ng-select>
+
+    <!-- DOB -->
+
+    <label>Date Of Birth</label>
+
+    <input
+      type="date"
+      formControlName="dob"
+      [class.invalid]="f['dob'].invalid && f['dob'].touched">
+
+    <small
+      *ngIf="f['dob'].invalid && f['dob'].touched">
+      DOB Required
+    </small>
+
+    <button type="submit">
+      Save Contact
+    </button>
+
+  </form>
+
+</div>

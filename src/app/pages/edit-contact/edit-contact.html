@@ -1,0 +1,99 @@
+<div class="form-container">
+
+  <h2>Edit Contact</h2>
+
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="updateContact()">
+
+    <!-- Name -->
+
+    <label>Name</label>
+
+    <input
+      type="text"
+      formControlName="name"
+      [class.invalid]="f['name'].invalid && f['name'].touched">
+
+    <small
+      *ngIf="f['name'].invalid && f['name'].touched">
+      Name is required
+    </small>
+
+    <!-- Email -->
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      formControlName="email"
+      [class.invalid]="f['email'].invalid && f['email'].touched">
+
+    <small
+      *ngIf="f['email'].invalid && f['email'].touched">
+      Enter a valid email address
+    </small>
+
+    <!-- Phone -->
+
+    <label>Phone Number</label>
+
+    <input
+      type="text"
+      formControlName="phone"
+      maxlength="10"
+      [class.invalid]="f['phone'].invalid && f['phone'].touched">
+
+    <small
+      *ngIf="f['phone'].invalid && f['phone'].touched">
+      Phone number must contain exactly 10 digits
+    </small>
+
+    <!-- Gender -->
+
+    <label>Gender</label>
+
+    <select
+      formControlName="gender"
+      [class.invalid]="f['gender'].invalid && f['gender'].touched">
+
+      <option value="">
+        Select Gender
+      </option>
+
+      <option
+        *ngFor="let gender of genders"
+        [value]="gender">
+
+        {{ gender }}
+
+      </option>
+
+    </select>
+
+    <small
+      *ngIf="f['gender'].invalid && f['gender'].touched">
+      Gender is required
+    </small>
+
+    <!-- DOB -->
+
+    <label>Date of Birth</label>
+
+    <input
+      type="date"
+      formControlName="dob"
+      [class.invalid]="f['dob'].invalid && f['dob'].touched">
+
+    <small
+      *ngIf="f['dob'].invalid && f['dob'].touched">
+      DOB is required
+    </small>
+
+    <button type="submit">
+      Update Contact
+    </button>
+
+  </form>
+
+</div>

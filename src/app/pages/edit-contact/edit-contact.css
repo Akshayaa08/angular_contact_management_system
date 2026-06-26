@@ -25,7 +25,6 @@ select{
     border:1px solid #ccc;
     border-radius:5px;
 }
-
 button{
     width:100%;
     margin-top:20px;
@@ -36,15 +35,12 @@ button{
     border-radius:5px;
     cursor:pointer;
 }
-
 button:hover{
     background:#157347;
 }
-
 .invalid{
     border:2px solid red;
 }
-
 small{
     color:red;
     display:block;

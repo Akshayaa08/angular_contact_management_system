@@ -2,3 +2,4 @@
 
 @import 'tailwindcss';
 @import "@ng-select/ng-select/themes/default.theme.css";
+@import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";

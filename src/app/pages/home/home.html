@@ -1,48 +1,67 @@
-<h2>All Contacts</h2>
-
-<table border="1" width="100%">
-
-<thead>
-
-<tr>
-
-<th>Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Gender</th>
-<th>DOB</th>
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr *ngFor="let contact of contacts">
-
-<td>{{contact.name}}</td>
-<td>{{contact.email}}</td>
-<td>{{contact.phone}}</td>
-<td>{{contact.gender}}</td>
-<td>{{contact.dob}}</td>
-
-<td>
-
-<button
-[routerLink]="['/edit-contact',contact.id]">
-Edit
-</button>
-
-<button
-(click)="deleteContact(contact.id)">
-Delete
-</button>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
+<div class="min-h-screen bg-gray-100 py-8 px-6">
+  <h1 class="text-4xl font-bold text-center text-blue-700 mb-8">
+    Contact Management System
+  </h1>
+  <div class="flex justify-end mb-8">
+    <button
+      routerLink="/add-contact"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition">
+      + Add Contact
+    </button>
+  </div>
+  <div
+    *ngIf="contacts.length === 0"
+    class="text-center text-gray-500 text-xl mt-20">
+    No Contacts Found
+  </div>
+  <div
+    *ngIf="contacts.length > 0"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div
+      *ngFor="let contact of contacts"
+      class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition duration-300">
+      
+      <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">
+        {{ contact.name }}
+      </h2>
+      <div class="space-y-2 text-gray-700">
+        <p>
+          <span class="font-semibold">
+            Email:
+          </span>
+          {{ contact.email }}
+        </p>
+        <p>
+          <span class="font-semibold">
+            Phone:
+          </span>
+          {{ contact.phone }}
+        </p>
+        <p>
+          <span class="font-semibold">
+            Gender:
+          </span>
+          {{ contact.gender }}
+        </p>
+        <p>
+          <span class="font-semibold">
+            DOB:
+          </span>
+          {{ contact.dob | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+      <div class="flex justify-between mt-6">
+        <button
+          [routerLink]="['/edit-contact', contact.id]"
+          class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg">
+          Edit
+        </button>
+        <button
+          (click)="deleteContact(contact.id)"
+          class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

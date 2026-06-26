@@ -6,24 +6,20 @@
     border-radius:10px;
     box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
-
 h2{
     text-align:center;
     color:#0d6efd;
 }
-
 label{
     display:block;
     margin-top:10px;
 }
-
 input{
     width:100%;
     padding:10px;
     border:1px solid #ccc;
     border-radius:5px;
 }
-
 button{
     margin-top:20px;
     width:100%;
@@ -33,11 +29,9 @@ button{
     color:white;
     border-radius:5px;
 }
-
 .invalid{
     border:2px solid red;
 }
-
 small{
     color:red;
     display:block;

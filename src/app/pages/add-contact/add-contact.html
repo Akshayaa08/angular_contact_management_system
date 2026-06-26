@@ -1,84 +1,64 @@
+ <h1 class="text-4xl font-bold text-center text-blue-700 mb-8">
+        Add Contact
+    </h1>
 <div class="form-container">
-
-  <h2>Add Contact</h2>
-
-  <form
-    [formGroup]="contactForm"
-    (ngSubmit)="saveContact()">
-
-    <!-- Name -->
-
-    <label>Name</label>
-
+      <h2>Add Contact</h2>
+  <form [formGroup]="contactForm" (ngSubmit)="saveContact()">
+    <label>
+        Name <span class="text-red-600">*</span>
+    </label>
     <input
       type="text"
       formControlName="name"
       [class.invalid]="f['name'].invalid && f['name'].touched">
-
-    <small
-      *ngIf="f['name'].invalid && f['name'].touched">
+    <small *ngIf="f['name'].invalid && f['name'].touched">
       Name is required
     </small>
-
-    <!-- Email -->
-
-    <label>Email</label>
-
+    <label>
+        Email<span class="text-red-600">*</span>
+    </label>
     <input
       type="email"
       formControlName="email"
       [class.invalid]="f['email'].invalid && f['email'].touched">
-
-    <small
-      *ngIf="f['email'].invalid && f['email'].touched">
-      Enter valid email
+    <small *ngIf="f['email'].invalid && f['email'].touched">
+      Enter a valid email address
     </small>
-
-    <!-- Phone -->
-
-    <label>Phone</label>
-
+    <label>
+        Phone Number<span class="text-red-600">*</span>
+    </label>
     <input
       type="text"
+      maxlength="10"
       formControlName="phone"
       [class.invalid]="f['phone'].invalid && f['phone'].touched">
-
-    <small
-      *ngIf="f['phone'].invalid && f['phone'].touched">
-      Enter 10 digit phone number
+    <small *ngIf="f['phone'].invalid && f['phone'].touched">
+      Enter a valid 10 digit phone number
     </small>
-
-    <!-- Gender -->
-
     <label>Gender</label>
-
     <ng-select
       [items]="genders"
       bindLabel="name"
       bindValue="id"
       placeholder="Select Gender"
       formControlName="gender">
-
     </ng-select>
-
-    <!-- DOB -->
-
-    <label>Date Of Birth</label>
-
-    <input
-      type="date"
-      formControlName="dob"
-      [class.invalid]="f['dob'].invalid && f['dob'].touched">
-
-    <small
-      *ngIf="f['dob'].invalid && f['dob'].touched">
-      DOB Required
+    <small *ngIf="f['gender'].invalid && f['gender'].touched">
+      Gender is required
     </small>
-
+    <label>Date Of Birth</label>
+    <input
+      [owlDateTimeTrigger]="picker1"
+      [owlDateTime]="picker1"
+      formControlName="dob"
+      placeholder="Select Date Of Birth"
+      [class.invalid]="f['dob'].invalid && f['dob'].touched">
+    <owl-date-time #picker1></owl-date-time>
+    <small *ngIf="f['dob'].invalid && f['dob'].touched">
+      DOB is required
+    </small>
     <button type="submit">
       Save Contact
     </button>
-
   </form>
-
 </div>
